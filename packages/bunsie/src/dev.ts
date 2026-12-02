@@ -2,7 +2,7 @@ import { type FSWatcher, watch } from "node:fs";
 import { extname, isAbsolute, join, normalize } from "node:path";
 import type { ServerWebSocket } from "bun";
 import { build } from "./build";
-import type { ResolvedConfig } from "./types";
+import type { SsgConfig } from "./types";
 
 const MIME_TYPES: Record<string, string> = {
   ".css": "text/css",
@@ -96,7 +96,7 @@ async function serveFile(filePath: string): Promise<Response> {
 }
 
 function scheduleRebuild(
-  config: ResolvedConfig,
+  config: SsgConfig,
   clients: Set<ServerWebSocket<unknown>>
 ): () => void {
   let debounceTimer: ReturnType<typeof setTimeout> | null = null;
@@ -137,7 +137,7 @@ function watchDirectories(
   return watchers;
 }
 
-export async function dev(config: ResolvedConfig, port = 3000) {
+export async function dev(config: SsgConfig, port = 3000) {
   // Initial build
   await build(config);
 

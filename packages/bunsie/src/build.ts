@@ -4,9 +4,9 @@ import { setContentDir } from "./content";
 import { bumpModuleLoadVersion } from "./module-loader";
 import { clearLayoutCache, renderPath } from "./render";
 import { resolvePaths, scanRoutes, setPaths } from "./router";
-import type { ResolvedConfig } from "./types";
+import type { SsgConfig } from "./types";
 
-export async function build(config: ResolvedConfig) {
+export async function build(config: SsgConfig) {
   const start = performance.now();
 
   // Clean dist

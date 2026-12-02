@@ -7,10 +7,6 @@ export interface SsgConfig {
   root: string;
 }
 
-export interface ResolvedConfig extends SsgConfig {
-  // All paths resolved to absolute
-}
-
 export interface ContentEntry {
   frontmatter: Record<string, unknown>;
   html: string;

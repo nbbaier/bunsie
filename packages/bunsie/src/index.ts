@@ -7,7 +7,6 @@ export { getPaths, isTopLevelPath } from "./router";
 export type {
   ContentEntry,
   PathInfo,
-  ResolvedConfig,
   SsgConfig,
   StaticPath,
 } from "./types";

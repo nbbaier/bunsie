@@ -1,5 +1,5 @@
 import { join, resolve } from "node:path";
-import type { ResolvedConfig, SsgConfig } from "./types";
+import type { SsgConfig } from "./types";
 
 const defaults: Omit<SsgConfig, "root"> = {
   contentDir: "content",
@@ -9,7 +9,7 @@ const defaults: Omit<SsgConfig, "root"> = {
   publicDir: "public",
 };
 
-export async function loadConfig(root: string): Promise<ResolvedConfig> {
+export async function loadConfig(root: string): Promise<SsgConfig> {
   const absRoot = resolve(root);
   let userConfig: Partial<SsgConfig> = {};
 
@@ -24,7 +24,7 @@ export async function loadConfig(root: string): Promise<ResolvedConfig> {
   return resolvePaths(merged);
 }
 
-function resolvePaths(config: SsgConfig): ResolvedConfig {
+function resolvePaths(config: SsgConfig): SsgConfig {
   return {
     contentDir: resolve(config.root, config.contentDir),
     layoutsDir: resolve(config.root, config.layoutsDir),
