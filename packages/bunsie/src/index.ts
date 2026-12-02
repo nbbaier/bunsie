@@ -1,4 +1,3 @@
-// biome-ignore lint/performance/noBarrelFile: This is the package's public API
 export { build } from "./build";
 export { loadConfig } from "./config";
 export { getCollection, getEntry, setContentDir } from "./content";

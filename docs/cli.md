@@ -46,13 +46,13 @@ Builds once, then serves `outDir` and rebuilds when anything in `pagesDir`, `con
 
 ## Project conventions
 
-| Directory  | Purpose                                             |
-| ---------- | --------------------------------------------------- |
-| `pages/`   | TSX page modules; file paths become routes. |
-| `content/` | Markdown collections, one subdirectory each.        |
-| `layouts/` | TSX layout modules that wrap page HTML.             |
-| `public/`  | Static files copied as-is to output.                |
-| `dist/`    | Build output (`outDir`, default `dist/`).           |
+| Directory  | Purpose                                      |
+| ---------- | -------------------------------------------- |
+| `pages/`   | TSX page modules; file paths become routes.  |
+| `content/` | Markdown collections, one subdirectory each. |
+| `layouts/` | TSX layout modules that wrap page HTML.      |
+| `public/`  | Static files copied as-is to output.         |
+| `dist/`    | Build output (`outDir`, default `dist/`).    |
 
 ## Configuration
 
@@ -62,11 +62,11 @@ Builds once, then serves `outDir` and rebuilds when anything in `pagesDir`, `con
 import type { SsgConfig } from "bunsie";
 
 export default {
-   pagesDir: "pages",
-   contentDir: "content",
-   layoutsDir: "layouts",
-   publicDir: "public",
-   outDir: "dist",
+  pagesDir: "pages",
+  contentDir: "content",
+  layoutsDir: "layouts",
+  publicDir: "public",
+  outDir: "dist",
 } satisfies Partial<SsgConfig>;
 ```
 

@@ -350,8 +350,8 @@ function sanitizePackageName(input: string): string {
   const normalized = input
     .trim()
     .toLowerCase()
-    .replace(/[^a-z0-9-_]+/g, "-")
-    .replace(/^-+|-+$/g, "");
+    .replace(/[^a-z0-9-_]+/gu, "-")
+    .replace(/^-+|-+$/gu, "");
 
   return normalized.length > 0 ? normalized : "bunsie-site";
 }

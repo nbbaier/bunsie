@@ -1,4 +1,5 @@
-import { type FSWatcher, watch } from "node:fs";
+import type { FSWatcher } from "node:fs";
+import { watch } from "node:fs";
 import { extname, isAbsolute, join, normalize } from "node:path";
 import type { ServerWebSocket } from "bun";
 import { build } from "./build";
@@ -21,9 +22,9 @@ const MIME_TYPES: Record<string, string> = {
   ".woff2": "font/woff2",
 };
 
-const LEADING_SLASHES_REGEX = /^\/+/;
-const TRAILING_SLASH_REGEX = /\/+$/;
-const PARENT_PATH_SEGMENT_REGEX = /(^|[\\/])\.\.([\\/]|$)/;
+const LEADING_SLASHES_REGEX = /^\/+/u;
+const TRAILING_SLASH_REGEX = /\/+$/u;
+const PARENT_PATH_SEGMENT_REGEX = /(?<prefix>^|[\\/])\.\.(?<suffix>[\\/]|$)/u;
 
 const WS_CLIENT_SCRIPT = `<script>
 (function() {

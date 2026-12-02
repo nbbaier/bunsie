@@ -75,11 +75,11 @@ your-site/
 import type { SsgConfig } from "bunsie";
 
 export default {
-   pagesDir: "pages",
-   contentDir: "content",
-   layoutsDir: "layouts",
-   publicDir: "public",
-   outDir: "dist",
+  pagesDir: "pages",
+  contentDir: "content",
+  layoutsDir: "layouts",
+  publicDir: "public",
+  outDir: "dist",
 } satisfies Partial<SsgConfig>;
 ```
 
@@ -98,29 +98,29 @@ Example layout navigation:
 import { getPaths, isTopLevelPath, type PathInfo } from "bunsie";
 
 function pathToLabel(path: PathInfo): string {
-   if (path.url === "/") {
-      return "Home";
-   }
+  if (path.url === "/") {
+    return "Home";
+  }
 
-   const label = path.url.slice(1);
-   return label.charAt(0).toUpperCase() + label.slice(1);
+  const label = path.url.slice(1);
+  return label.charAt(0).toUpperCase() + label.slice(1);
 }
 
 export default function DefaultLayout({ children }: { children: string }) {
-   const paths = getPaths().filter(isTopLevelPath);
+  const paths = getPaths().filter(isTopLevelPath);
 
-   return (
-      <html lang="en">
-         <body>
-            <nav>
-               {paths.map((path) => (
-                  <a href={path.url}>{pathToLabel(path)}</a>
-               ))}
-            </nav>
-            <main>{children}</main>
-         </body>
-      </html>
-   );
+  return (
+    <html lang="en">
+      <body>
+        <nav>
+          {paths.map((path) => (
+            <a href={path.url}>{pathToLabel(path)}</a>
+          ))}
+        </nav>
+        <main>{children}</main>
+      </body>
+    </html>
+  );
 }
 ```
 

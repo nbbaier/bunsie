@@ -7,8 +7,8 @@ import type { ContentEntry } from "./types";
 const CONTENT_DIR_ENV_KEY = "BUNSIE_CONTENT_DIR";
 let activeContentDir: string | undefined;
 
-const MD_EXTENSION_REGEX = /\.md$/;
-const FRONTMATTER_REGEX = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?/;
+const MD_EXTENSION_REGEX = /\.md$/u;
+const FRONTMATTER_REGEX = /^---\r?\n(?<yaml>[\s\S]*?)\r?\n---\r?\n?/u;
 const UTF8_BOM = "\uFEFF";
 
 export function setContentDir(dir: string) {
@@ -61,7 +61,8 @@ function splitFrontmatter(
     return { frontmatter: {}, markdown: text };
   }
 
-  const [frontmatterBlock, yamlBlock] = match;
+  const [frontmatterBlock] = match;
+  const yamlBlock = match.groups?.yaml ?? "";
   let parsed: unknown;
   try {
     parsed = Bun.YAML.parse(yamlBlock);

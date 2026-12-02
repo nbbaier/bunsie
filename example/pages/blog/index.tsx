@@ -1,4 +1,5 @@
-import { getPaths, type PathInfo } from "bunsie";
+import type { PathInfo } from "bunsie";
+import { getPaths } from "bunsie";
 
 const BLOG_POST_PREFIX = "/blog/";
 

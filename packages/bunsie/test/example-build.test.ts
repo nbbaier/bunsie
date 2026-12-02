@@ -6,7 +6,7 @@ import { join } from "node:path";
 // so it catches build state that fails to reach pages (see router.ts).
 const repoRoot = join(import.meta.dir, "../../..");
 const distDir = join(repoRoot, "example/dist");
-const NAV_REGEX = /<nav>(.*?)<\/nav>/;
+const NAV_REGEX = /<nav>(?<content>.*?)<\/nav>/u;
 
 function readPage(path: string): Promise<string> {
   return Bun.file(join(distDir, path, "index.html")).text();
@@ -27,7 +27,7 @@ beforeAll(() => {
 
 describe("example site build", () => {
   test("layout nav lists top-level routes from getPaths()", async () => {
-    const nav = (await readPage(".")).match(NAV_REGEX)?.[1] ?? "";
+    const nav = (await readPage(".")).match(NAV_REGEX)?.groups?.content ?? "";
     expect(nav).toContain('href="/about"');
     expect(nav).toContain('href="/blog"');
   });

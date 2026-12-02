@@ -1,4 +1,5 @@
-import { getPaths, isTopLevelPath, type PathInfo } from "bunsie";
+import type { PathInfo } from "bunsie";
+import { getPaths, isTopLevelPath } from "bunsie";
 
 function pathToLabel(path: PathInfo): string {
   if (path.url === "/") {

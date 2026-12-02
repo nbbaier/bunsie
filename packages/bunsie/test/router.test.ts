@@ -4,20 +4,21 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { resolvePaths, scanRoutes } from "../src/router";
 
-const DUPLICATE_PARAMS_ERROR = /blog\/hello\/index\.html.*\/blog\/\[slug\]/s;
+const DUPLICATE_PARAMS_ERROR = /blog\/hello\/index\.html.*\/blog\/\[slug\]/su;
 const STATIC_VS_DYNAMIC_ERROR =
-  /blog\/hello\/index\.html.*(\/blog\/hello.*\/blog\/\[slug\]|\/blog\/\[slug\].*\/blog\/hello)/s;
+  /blog\/hello\/index\.html.*(?<routes>\/blog\/hello.*\/blog\/\[slug\]|\/blog\/\[slug\].*\/blog\/hello)/su;
 const FILE_VS_INDEX_ERROR =
-  /about\/index\.html.*(about\.tsx.*about\/index\.tsx|about\/index\.tsx.*about\.tsx)/s;
+  /about\/index\.html.*(?<files>about\.tsx.*about\/index\.tsx|about\/index\.tsx.*about\.tsx)/su;
 const MISSING_GET_STATIC_PATHS_ERROR =
-  /\/blog\/\[slug\].*must export getStaticPaths\(\)/s;
+  /\/blog\/\[slug\].*must export getStaticPaths\(\)/su;
 const INVALID_PARAMS_ERROR =
-  /\/blog\/\[slug\] returned invalid params: missing or empty "slug"/;
-const NORMALIZED_COLLISION_ERROR = /blog\/b\/index\.html.*\/blog\/\[slug\]/s;
-const ESCAPES_OUT_DIR_ERROR = /\/blog\/\[slug\].*outside the output directory/s;
+  /\/blog\/\[slug\] returned invalid params: missing or empty "slug"/u;
+const NORMALIZED_COLLISION_ERROR = /blog\/b\/index\.html.*\/blog\/\[slug\]/su;
+const ESCAPES_OUT_DIR_ERROR =
+  /\/blog\/\[slug\].*outside the output directory/su;
 const TRAILING_SLASH_COLLISION_ERROR =
-  /blog\/foo\/index\.html.*\/blog\/\[slug\]/s;
-const LEADING_SLASH_COLLISION_ERROR = /foo\/index\.html.*\/\[slug\]/s;
+  /blog\/foo\/index\.html.*\/blog\/\[slug\]/su;
+const LEADING_SLASH_COLLISION_ERROR = /foo\/index\.html.*\/\[slug\]/su;
 
 let pagesDir: string;
 

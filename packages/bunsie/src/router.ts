@@ -10,13 +10,13 @@ import type { PageModule, PathInfo, Route, RoutePath } from "./types";
 // process.env and read back from it. test/example-build.test.ts covers this.
 const PATHS_ENV_KEY = "BUNSIE_PATHS";
 let _paths: PathInfo[] = [];
-const TSX_EXTENSION_REGEX = /\.tsx$/;
-const BACKSLASH_REGEX = /\\/g;
-const LEADING_SLASH_REGEX = /^\/+/;
-const CURRENT_DIR_REGEX = /^\.$/;
-const TRAILING_SLASHES_REGEX = /\/+$/;
-const PARENT_DIR_REGEX = /^\.\.(\/|$)/;
-const PARAM_SEGMENT_REGEX = /\[(\w+)\]/g;
+const TSX_EXTENSION_REGEX = /\.tsx$/u;
+const BACKSLASH_REGEX = /\\/gu;
+const LEADING_SLASH_REGEX = /^\/+/u;
+const CURRENT_DIR_REGEX = /^\.$/u;
+const TRAILING_SLASHES_REGEX = /\/+$/u;
+const PARENT_DIR_REGEX = /^\.\.(?<rest>\/|$)/u;
+const PARAM_SEGMENT_REGEX = /\[(?<param>\w+)\]/gu;
 
 function toPathInfo(resolved: RoutePath[]): PathInfo[] {
   return resolved.map((r) => {
