@@ -43,10 +43,10 @@
     "prepublishOnly": "bun run build"
   },
   "devDependencies": {
-    "tsdown": "^0.23.0"
+    "tsdown": "^0.23.8"
   },
   "peerDependencies": {
-    "@kitajs/html": "^4"
+    "@kitajs/html": "^4.2.13"
   },
   "engines": {
     "bun": ">=1.0.0"
