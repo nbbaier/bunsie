@@ -20,6 +20,7 @@
 
 ```bash
 bun add bunsie @kitajs/html
+bun add -d @types/bun
 ```
 
 ## Quick Start

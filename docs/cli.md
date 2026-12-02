@@ -26,11 +26,11 @@ A missing or unknown command, an option used with the wrong command, or any othe
 
 ## `init`
 
-`bunsie init [directory]` scaffolds a site matching the conventions below: `package.json`, `tsconfig.json` set up for `@kitajs/html` JSX, `ssg.config.ts`, `.gitignore`, a default layout, example pages including a dynamic blog route, a sample post, and base CSS.
+`bunsie init [directory]` scaffolds a site matching the conventions below: `package.json`, `tsconfig.json` set up for `@kitajs/html` JSX and Bun types, `ssg.config.ts`, `.gitignore`, a default layout, example pages including a dynamic blog route, a sample post, and base CSS.
 
 - Refuses to run if `package.json` or `ssg.config.ts` already exists in the target, unless `--force` is passed.
 - Without `--force`, skips individual files that already exist.
-- Runs `bun add bunsie @kitajs/html` in the target. If that fails, prints manual install steps instead of exiting with an error.
+- Runs `bun add bunsie @kitajs/html` and `bun add -d @types/bun` in the target. If installation fails, prints manual install steps instead of exiting with an error.
 
 ## `build`
 

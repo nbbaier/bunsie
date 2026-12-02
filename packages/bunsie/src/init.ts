@@ -13,6 +13,8 @@ interface ScaffoldFile {
 }
 
 const MARKER_FILES = ["package.json", "ssg.config.ts"] as const;
+const RUNTIME_INSTALL_CMD = ["bun", "add", "bunsie", "@kitajs/html"] as const;
+const DEV_INSTALL_CMD = ["bun", "add", "-d", "@types/bun"] as const;
 
 function packageJson(name: string): string {
   return `${JSON.stringify(
@@ -43,6 +45,7 @@ function tsconfigJson(): string {
         skipLibCheck: true,
         strict: true,
         target: "ESNext",
+        types: ["bun"],
       },
       include: ["pages", "layouts", "ssg.config.ts"],
     },
@@ -365,6 +368,32 @@ function resolveInitName(name: string | undefined, targetDir: string): string {
   return sanitizePackageName(directoryName);
 }
 
+async function runInstallCommand(
+  command: readonly string[],
+  targetDir: string
+): Promise<boolean> {
+  const install = Bun.spawn([...command], {
+    cwd: targetDir,
+    stderr: "inherit",
+    stdout: "inherit",
+  });
+  return (await install.exited) === 0;
+}
+
+async function installDependencies(
+  targetDir: string
+): Promise<readonly (readonly string[])[]> {
+  if (!(await runInstallCommand(RUNTIME_INSTALL_CMD, targetDir))) {
+    return [RUNTIME_INSTALL_CMD, DEV_INSTALL_CMD];
+  }
+
+  if (!(await runInstallCommand(DEV_INSTALL_CMD, targetDir))) {
+    return [DEV_INSTALL_CMD];
+  }
+
+  return [];
+}
+
 export async function init(options: InitOptions): Promise<void> {
   const targetDir = resolve(options.targetDir);
   const name = resolveInitName(options.name, targetDir);
@@ -400,17 +429,13 @@ export async function init(options: InitOptions): Promise<void> {
 
   console.log(`Scaffolded ${written.length} files in ${targetDir}`);
 
-  const install = Bun.spawn(["bun", "add", "bunsie", "@kitajs/html"], {
-    cwd: targetDir,
-    stderr: "inherit",
-    stdout: "inherit",
-  });
-
-  const exitCode = await install.exited;
-  if (exitCode !== 0) {
+  const failedCommands = await installDependencies(targetDir);
+  if (failedCommands.length > 0) {
     console.warn("");
     console.warn("Could not install dependencies automatically.");
-    console.warn("Run: bun add bunsie @kitajs/html");
+    for (const command of failedCommands) {
+      console.warn(`Run: ${command.join(" ")}`);
+    }
   }
 
   console.log("");
@@ -418,8 +443,8 @@ export async function init(options: InitOptions): Promise<void> {
   if (targetDir !== process.cwd()) {
     console.log(`  cd ${targetDir}`);
   }
-  if (exitCode !== 0) {
-    console.log("  bun add bunsie @kitajs/html");
+  for (const command of failedCommands) {
+    console.log(`  ${command.join(" ")}`);
   }
   console.log("  bun run dev");
   console.log("  bun run build");
