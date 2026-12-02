@@ -4,9 +4,9 @@ import { loadModule } from "./module-loader";
 import type { PageModule, PathInfo, Route, RoutePath } from "./types";
 
 // Two copies of this package run during a build: the CLI executes the bundled
-// dist/cli.mjs, while user pages and layouts import "bunsie" from src/. Each copy
-// has its own module-level state, so anything the CLI sets for pages to read
-// (paths here, the content dir in content.ts) must also be written to
+// dist/cli.mjs, while user pages and layouts import "bunsie" from dist/index.mjs.
+// Each bundle has its own module-level state, so anything the CLI sets for pages
+// to read (paths here, the content dir in content.ts) must also be written to
 // process.env and read back from it. test/example-build.test.ts covers this.
 const PATHS_ENV_KEY = "BUNSIE_PATHS";
 let _paths: PathInfo[] = [];

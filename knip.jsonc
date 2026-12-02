@@ -4,6 +4,9 @@
     "example": {
       // bunsie loads these by convention, so nothing imports them.
       "entry": ["pages/**/*.tsx", "layouts/**/*.tsx", "ssg.config.ts"]
+    },
+    "packages/bunsie": {
+      "entry": ["src/index.ts", "src/cli.ts"]
     }
   }
 }

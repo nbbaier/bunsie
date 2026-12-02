@@ -33,7 +33,7 @@ Path metadata is stored in step 3, before any page renders, so pages and layouts
 
 ## Two copies of the package
 
-At build time the CLI runs the bundled `dist/cli.mjs`, but site pages and layouts import `bunsie` from `src/` through the workspace link. The two copies do not share module-level variables. Any state the CLI sets for pages to read (paths, the content dir) is also written to `process.env` and read back from there; see the comment on `PATHS_ENV_KEY` in `router.ts`. New state of that kind needs the same treatment.
+At build time the CLI runs the bundled `dist/cli.mjs`, while site pages and layouts import `bunsie` from `dist/index.mjs`. Because the two entrypoints are bundled separately, they do not share module-level variables. Any state the CLI sets for pages to read (paths, the content dir) is also written to `process.env` and read back from there; see the comment on `PATHS_ENV_KEY` in `router.ts`. New state of that kind needs the same treatment.
 
 ## Testing
 

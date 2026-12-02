@@ -1,20 +1,54 @@
 {
   "name": "bunsie",
   "version": "0.2.0",
+  "description": "A convention-first static site generator for Bun",
+  "keywords": [
+    "bun",
+    "ssg",
+    "static-site-generator",
+    "jsx",
+    "markdown"
+  ],
+  "homepage": "https://github.com/nbbaier/bunsie#readme",
+  "bugs": {
+    "url": "https://github.com/nbbaier/bunsie/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nbbaier/bunsie.git",
+    "directory": "packages/bunsie"
+  },
+  "license": "MIT",
+  "author": "Nico Baier",
   "type": "module",
-  "main": "src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.mts",
+      "import": "./dist/index.mjs"
+    }
+  },
+  "main": "./dist/index.mjs",
+  "types": "./dist/index.d.mts",
   "bin": {
     "bunsie": "dist/cli.mjs"
   },
+  "files": [
+    "dist"
+  ],
   "scripts": {
-    "build": "bun run build:cli",
-    "build:cli": "tsdown src/cli.ts --format esm --platform node --deps.never-bundle bun --no-dts --out-dir dist --clean && chmod +x dist/cli.mjs",
-    "clean": "rm -rf dist"
+    "build": "bun run build:lib && bun run build:cli",
+    "build:cli": "tsdown src/cli.ts --format esm --platform node --deps.never-bundle bun --no-dts --out-dir dist --no-clean && chmod +x dist/cli.mjs",
+    "build:lib": "tsdown src/index.ts --format esm --platform node --deps.never-bundle bun --dts --out-dir dist --clean",
+    "clean": "rm -rf dist",
+    "prepublishOnly": "bun run build"
   },
   "devDependencies": {
     "tsdown": "^0.23.0"
   },
   "peerDependencies": {
     "@kitajs/html": "^4"
+  },
+  "engines": {
+    "bun": ">=1.0.0"
   }
 }
