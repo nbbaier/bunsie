@@ -1,7 +1,8 @@
 import { cp, mkdir, rm } from "node:fs/promises";
 import { join } from "node:path";
-import { prepareBuildContext } from "./build-context";
-import { renderPath } from "./render";
+import { setContentDir } from "./content";
+import { bumpModuleLoadVersion } from "./module-loader";
+import { clearLayoutCache, renderPath } from "./render";
 import { resolvePaths, scanRoutes, setPaths } from "./router";
 import type { ResolvedConfig } from "./types";
 
@@ -19,8 +20,10 @@ export async function build(config: ResolvedConfig) {
     // public dir may not exist, that's fine
   }
 
-  // Set build context so page modules can resolve content and hot-reload cleanly.
-  prepareBuildContext(config);
+  // Reset build state so page modules resolve content and hot-reload cleanly.
+  setContentDir(config.contentDir);
+  bumpModuleLoadVersion();
+  clearLayoutCache();
 
   // Scan and resolve routes
   const routes = await scanRoutes(config.pagesDir);

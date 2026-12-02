@@ -74,13 +74,12 @@ dist/
 function defaultLayout(title: string): string {
   return `import {
   getPaths,
-  isIndexPath,
   isTopLevelPath,
   type PathInfo,
 } from "bunsie";
 
 function pathToLabel(path: PathInfo): string {
-  if (isIndexPath(path)) {
+  if (path.url === "/") {
     return "Home";
   }
 

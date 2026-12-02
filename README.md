@@ -8,8 +8,7 @@
 - Dynamic paths with `[param]` segments and `getStaticPaths()`
 - Markdown collections from `content/<collection>/*.md`
 - Layout components from `layouts/*.tsx`
-- Path metadata via `getPaths()`
-- Path helper exports: `isIndexPath` and `isTopLevelPath`
+- Path metadata via `getPaths()` and `isTopLevelPath()`
 - Live reload dev server over WebSocket
 - Optional `ssg.config.ts` with sensible defaults
 
@@ -91,21 +90,15 @@ export default {
 - `getCollection(name, contentDir?)`
 - `getEntry(name, slug, contentDir?)`
 - `getPaths()`
-- `isIndexPath(path)`
 - `isTopLevelPath(path)`
 
 Example layout navigation:
 
 ```tsx
-import {
-   getPaths,
-   isIndexPath,
-   isTopLevelPath,
-   type PathInfo,
-} from "bunsie";
+import { getPaths, isTopLevelPath, type PathInfo } from "bunsie";
 
 function pathToLabel(path: PathInfo): string {
-   if (isIndexPath(path)) {
+   if (path.url === "/") {
       return "Home";
    }
 

@@ -91,7 +91,7 @@ Both functions accept an optional trailing `contentDir` argument for use outside
 
 ## Path metadata
 
-`getPaths()` returns `{ url, params, frontmatter? }` for every built path, and is available while any page or layout renders. `frontmatter` is filled in when the path's props include one. `isIndexPath` and `isTopLevelPath` filter that list, e.g. for navigation; the [README](../README.md#content-and-route-apis) has a layout example.
+`getPaths()` returns `{ url, params, frontmatter? }` for every built path, and is available while any page or layout renders. `frontmatter` is filled in when the path's props include one. `isTopLevelPath` filters that list to `/` and single-segment paths, e.g. for navigation; the [README](../README.md#content-and-route-apis) has a layout example.
 
 ## Programmatic use
 

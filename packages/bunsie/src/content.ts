@@ -11,13 +11,9 @@ const MD_EXTENSION_REGEX = /\.md$/;
 const FRONTMATTER_REGEX = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?/;
 const UTF8_BOM = "\uFEFF";
 
-export function configureContentDir(dir: string) {
+export function setContentDir(dir: string) {
   activeContentDir = dir;
   process.env[CONTENT_DIR_ENV_KEY] = dir;
-}
-
-export function setContentDir(dir: string) {
-  configureContentDir(dir);
 }
 
 function resolveContentDir(override?: string): string {

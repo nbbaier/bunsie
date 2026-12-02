@@ -4,28 +4,26 @@ How `packages/bunsie/src` fits together. For user-facing behavior, see [`cli.md`
 
 ## Module map
 
-| File               | Role                                                                                                  |
-| ------------------ | ----------------------------------------------------------------------------------------------------- |
-| `cli.ts`           | Entry point for `dist/cli.mjs`. Parses args, then calls `init`, or `loadConfig` + `build`/`dev`.      |
-| `init.ts`          | `bunsie init`: scaffold templates (inline strings) and `bun add`. Independent of the build pipeline.  |
-| `config.ts`        | Loads `ssg.config.ts`, merges defaults, resolves every directory to an absolute path.                 |
-| `build.ts`         | The build pipeline (below).                                                                           |
-| `build-context.ts` | Per-build setup: content dir, module cache-bust version, layout cache reset.                          |
-| `module-loader.ts` | `loadModule()`: `import()` with a `?v=<build>` query so rebuilds see fresh page/layout modules.       |
-| `router.ts`        | Scans `pages/`, resolves dynamic routes via `getStaticPaths()`, stores path metadata (`getPaths`). |
-| `render.ts`        | Renders a page, wraps it in its layout (cached per build), falls back to a built-in HTML shell.       |
-| `content.ts`       | Markdown collections: frontmatter (`Bun.YAML`), body (`Bun.markdown`), `getCollection`/`getEntry`.    |
-| `dev.ts`           | Dev server: initial build, static serving from `outDir`, file watching, WebSocket live reload.         |
-| `helpers.ts`       | Small path predicates (`isIndexPath`, `isTopLevelPath`) re-exported for user layouts.              |
-| `index.ts`         | Public API that site pages import as `bunsie`.                                                        |
-| `types.ts`         | Shared types.                                                                                         |
+| File               | Role                                                                                                                     |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------ |
+| `cli.ts`           | Entry point for `dist/cli.mjs`. Parses args, then calls `init`, or `loadConfig` + `build`/`dev`.                         |
+| `init.ts`          | `bunsie init`: scaffold templates (inline strings) and `bun add`. Independent of the build pipeline.                     |
+| `config.ts`        | Loads `ssg.config.ts`, merges defaults, resolves every directory to an absolute path.                                    |
+| `build.ts`         | The build pipeline (below).                                                                                              |
+| `module-loader.ts` | `loadModule()` and `bumpModuleLoadVersion()`: `import()` with a `?v=<build>` query so rebuilds see fresh page/layout modules. |
+| `router.ts`        | Scans `pages/`, resolves dynamic routes via `getStaticPaths()`, stores path metadata (`getPaths`, `isTopLevelPath`).     |
+| `render.ts`        | Renders a page, wraps it in its layout (cached per build), falls back to a built-in HTML shell.                          |
+| `content.ts`       | Markdown collections: frontmatter (`Bun.YAML`), body (`Bun.markdown`), `getCollection`/`getEntry`.                       |
+| `dev.ts`           | Dev server: initial build, static serving from `outDir`, file watching, WebSocket live reload.                           |
+| `index.ts`         | Public API that site pages import as `bunsie`.                                                                           |
+| `types.ts`         | Shared types.                                                                                                            |
 
 ## Build pipeline
 
 `build(config)` in `build.ts`:
 
 1. Recreate `outDir` and copy `publicDir` into it.
-2. `prepareBuildContext`: set the content dir, bump the module load version, clear the layout cache.
+2. Reset per-build state: set the content dir, bump the module load version, clear the layout cache.
 3. `scanRoutes` → `resolvePaths` (loads each page; dynamic pages run `getStaticPaths()`) → `setPaths`.
 4. Render every path in parallel and write `<path>/index.html`.
 

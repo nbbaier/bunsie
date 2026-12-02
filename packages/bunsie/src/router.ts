@@ -59,6 +59,9 @@ export function getPaths(): PathInfo[] {
   return _paths;
 }
 
+export const isTopLevelPath = (path: PathInfo): boolean =>
+  path.url === "/" || path.url.split("/").filter(Boolean).length === 1;
+
 export async function scanRoutes(pagesDir: string): Promise<Route[]> {
   const glob = new Glob("**/*.tsx");
   const routes: Route[] = [];

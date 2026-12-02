@@ -1,7 +1,7 @@
-let moduleLoadVersion = "0";
+let moduleLoadVersion = 0;
 
-export function setModuleLoadVersion(version: string) {
-  moduleLoadVersion = version;
+export function bumpModuleLoadVersion() {
+  moduleLoadVersion += 1;
 }
 
 export function loadModule<T>(filePath: string): Promise<T> {

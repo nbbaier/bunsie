@@ -1,7 +1,7 @@
-import { getPaths, isIndexPath, isTopLevelPath, type PathInfo } from "bunsie";
+import { getPaths, isTopLevelPath, type PathInfo } from "bunsie";
 
 function pathToLabel(path: PathInfo): string {
-  if (isIndexPath(path)) {
+  if (path.url === "/") {
     return "Home";
   }
 
