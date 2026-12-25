@@ -14,6 +14,11 @@ fi
 git clone -q "$root" "$dir/repo"
 cd "$dir/repo"
 
+# `bun run` puts the original checkout's node_modules/.bin on PATH; drop it so
+# a tool missing from the fresh install fails here as it would in CI.
+PATH=$(printf '%s' "$PATH" | tr ':' '\n' | grep -v '/node_modules/\.bin/*$' | paste -sd: -)
+export PATH
+
 # Keep these in step with .github/workflows/ci.yml.
 bun install --frozen-lockfile
 bun run check

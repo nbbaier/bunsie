@@ -6,7 +6,7 @@ Rules for code under `packages/bunsie/src`. For the module map and build pipelin
 
 Run `bun run check && bun run typecheck && bun run test` for every code change.
 
-Before pushing a change to dependencies, `package.json` scripts, or `.github/workflows/ci.yml`, also run `bun run ci:fresh`. It runs the same steps as CI in a fresh clone of `HEAD` (commit first), which catches what a warm checkout hides: stale `node_modules/.bin` links and a `dist/` left over from an earlier build.
+Before pushing a change to dependencies, `package.json` scripts, or `.github/workflows/ci.yml`, also run `bun run ci:fresh`. It runs the same steps as CI in a fresh clone of `HEAD` (commit first), which catches what a warm checkout hides: stale `node_modules/.bin` links and a `dist/` left over from an earlier build. It runs on your local Bun, so keep that on the version pinned in `ci.yml`; CI tracks the latest Bun release, so when you upgrade, bump the pin too.
 
 ## Module-level state
 
