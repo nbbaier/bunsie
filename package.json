@@ -10,6 +10,7 @@
     "build:cli": "bun run --filter=bunsie build",
     "build:example": "bun run --filter=example build",
     "check": "ultracite check",
+    "ci:fresh": "scripts/fresh-clone-check.sh",
     "clean:cli": "bun run --filter=bunsie clean",
     "fix": "ultracite fix",
     "test": "bun test",
